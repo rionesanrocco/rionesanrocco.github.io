@@ -84,7 +84,7 @@ var r=m.getAttribute("data-result").split("-"),h=parseInt(r[0],10),a=parseInt(r[
 var f=home?h:a,s=home?a:h;st.giocate++;st.gf+=f;st.gs+=s;
 if(f>s){st.vinte++;st.punti+=3;}else if(f===s){st.pari++;st.punti+=1;}else{st.perse++;}
 (m.getAttribute("data-scorers")||"").split(/,\s*(?![^()]*\))/).forEach(function(x){
-x=x.trim();if(!x)return;var p=x.match(/^(.+?)(?:\s+(\d+))?\s*(?:\(.*\))?$/);if(!p)return;
+x=x.trim();if(!x||/^autogol/i.test(x))return;var p=x.match(/^(.+?)(?:\s+(\d+))?\s*(?:\(.*\))?$/);if(!p)return;
 var k=p[1].trim();goals[k]=(goals[k]||0)+(p[2]?parseInt(p[2],10):1);});
 });
 Object.keys(st).forEach(function(k){var e=box.querySelector('[data-stat="'+k+'"]');if(e)e.textContent=st[k];});
